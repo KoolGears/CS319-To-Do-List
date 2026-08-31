@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✓ My To-Do List</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <div class="input-section">
+            <button id="addBtn" class="add-btn">+ Add Task</button>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div class="footer">
+            <span id="taskCount" class="task-count">0 active</span>
+            <div class="button-group">
+                <button id="clearBtn" class="clear-btn">Clear Completed</button>
+                <button id="clearAllBtn" class="clear-all-btn">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+
+            <form id="taskForm" class="modal-form">
+                <div class="form-group">
+                    <label for="taskText">Task Description *</label>
+                    <input 
+                        type="text" 
+                        id="taskText" 
+                        placeholder="Enter your task..." 
+                        required
+                        maxlength="200"
+                    >
+                    <span class="char-count"><span id="charCount">0</span>/200</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority Level</label>
+                        <div class="priority-buttons">
+                            <button type="button" class="priority-btn" data-priority="none">
+                                <span class="priority-dot" style="background-color: #BDBDBD;"></span>
+                                None
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="low">
+                                <span class="priority-dot" style="background-color: #4CAF50;"></span>
+                                Low
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="med">
+                                <span class="priority-dot" style="background-color: #FFC107;"></span>
+                                Medium
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="high">
+                                <span class="priority-dot" style="background-color: #FF5252;"></span>
+                                High
+                            </button>
+                        </div>
+                        <input type="hidden" id="priorityInput" value="none">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDate">Due Date</label>
+                        <input 
+                            type="date" 
+                            id="taskDate"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="taskTime">Due Time</label>
+                        <input 
+                            type="time" 
+                            id="taskTime"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelModalBtn" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="submit-btn">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
