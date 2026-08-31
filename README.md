@@ -140,6 +140,27 @@ Edit the `task` object in `script.js` to add more properties or change structure
 - Try a different browser
 - Check browser console (F12) for any error messages
 
+**If tasks don't persist after refresh when opening locally:**
+Some browsers restrict localStorage access for `file://` URLs. If you experience this:
+
+**Option 1: Use a different browser** (Chrome and Firefox generally support localStorage for local files)
+
+**Option 2: Use Python's built-in HTTP server**
+```bash
+# Navigate to project folder, then run:
+python -m http.server 8000
+
+# Open in browser: http://localhost:8000
+```
+
+**Option 3: Use Node.js HTTP server** (if Node.js is installed)
+```bash
+# Navigate to project folder, then run:
+npx http-server -p 8000
+
+# Open in browser: http://localhost:8000
+```
+
 ### Styles or Script Not Applied
 - Hard refresh the page (Ctrl+F5 or Cmd+Shift+R)
 - Verify file paths are correct
